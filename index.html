@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>U-Lang</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    #output {
+      display: flex;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      max-width: 90%;
+    }
+    #output img {
+      width: 40px;  /* Smaller images */
+      height: 40px;
+      margin: 3px;
+    }
+    .space {
+      width: 20px; /* Space between words */
+    }
+  </style>
+</head>
+<body>
+  <h1>Type to See Letters</h1>
+  <div id="output"></div>
+
+  <script>
+    const output = document.getElementById("output");
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Backspace") {
+        // Remove last image/space
+        if (output.lastChild) {
+          output.removeChild(output.lastChild);
+        }
+        return;
+      }
+
+      if (event.key === " ") {
+        // Add space
+        const space = document.createElement("div");
+        space.className = "space";
+        output.appendChild(space);
+        return;
+      }
+
+      const char = event.key.toLowerCase();
+      if (/[a-z]/.test(char)) {
+        const img = document.createElement("img");
+        img.src = `assets/alphabets/${char}.png`;
+        img.alt = char;
+        output.appendChild(img);
+      }
+    });
+  </script>
+</body>
+</html>
