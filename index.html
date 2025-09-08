@@ -39,29 +39,36 @@
     const output = document.getElementById("output");
 
     document.addEventListener("keydown", (event) => {
+      const key = event.key.toLowerCase();
+
+      // Allow only: letters, space, backspace
       if (event.key === "Backspace") {
-        // Remove last image/space
         if (output.lastChild) {
           output.removeChild(output.lastChild);
         }
+        event.preventDefault();
         return;
       }
 
       if (event.key === " ") {
-        // Add space
         const space = document.createElement("div");
         space.className = "space";
         output.appendChild(space);
+        event.preventDefault();
         return;
       }
 
-      const char = event.key.toLowerCase();
-      if (/[a-z]/.test(char)) {
+      if (/^[a-z]$/.test(key)) {
         const img = document.createElement("img");
-        img.src = `assets/alphabets/${char}.png`;
-        img.alt = char;
+        img.src = `assets/alphabets/${key}.png`;
+        img.alt = key;
         output.appendChild(img);
+        event.preventDefault();
+        return;
       }
+
+      // Block ALL other keys
+      event.preventDefault();
     });
   </script>
 </body>
